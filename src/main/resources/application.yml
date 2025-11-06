@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: securityhomework
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/securitydb?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: spring
+    password: spring1234
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    format_sql : true
+
+#  security:
+#
+#
+#
+
+  server:
+    tomcat:
+      threads:
+        max: 5
+        min-spare: 3
+
+
+  logging:
+    level:
+      org:
+        springframework:
+          security: info #trace
+
+
+

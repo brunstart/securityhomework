@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -19,21 +22,14 @@ public class Post {
     @Column(nullable = false)
     private String content;
 
-    @Column(nullable = false)
-    private Long user_id;
-//FK user ID
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name ="user_id")
+    @JoinColumn(name ="user_id", nullable = false)
     private User user;
 
-    //@OneToMany(mappedBy ="post")
-    //private List<Comment> comments = new ArrayList<>();
+    @OneToMany(
+            mappedBy = "post",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<Comment> comments = new ArrayList<>();
 }
-
-// id INT AUTO_INCREMENT PRIMARY KEY,
-// title VARCHAR(255) NOT NULL,
-// content TEXT NOT NULL,
-// posted_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-// user_id INT NOT NULL,
-// FOREIGN KEY (user_id) REFERENCES Users(id)

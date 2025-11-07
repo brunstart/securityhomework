@@ -21,7 +21,7 @@ public class Comment {
     @Column(nullable = false)
     private String content;
 
-    private boolean del_yn;//이게 뭘까요?
+    private boolean del_yn;
 
     private LocalDateTime regdate = LocalDateTime.now();
 
@@ -34,12 +34,3 @@ public class Comment {
     private Post post;
 
 }
-
-// id INT AUTO_INCREMENT PRIMARY KEY,
-// content TEXT NOT NULL,
-// del_yn BOOLEAN DEFAULT FALSE,
-// regdate DATETIME DEFAULT CURRENT_TIMESTAMP,
-// post_id INT NOT NULL,
-// user_id INT NOT NULL,
-// FOREIGN KEY (post_id) REFERENCES Posts(id),
-// FOREIGN KEY (user_id) REFERENCES Users(id)

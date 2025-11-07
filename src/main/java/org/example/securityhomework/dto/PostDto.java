@@ -11,6 +11,4 @@ public class PostDto {
     private String title;
     private String content;
     private Long user_id;
-
-    private User user;
 }

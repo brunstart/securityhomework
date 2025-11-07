@@ -9,5 +9,4 @@ class SecurityhomeworkApplicationTests {
     @Test
     void contextLoads() {
     }
-
 }

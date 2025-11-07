@@ -1,10 +1,12 @@
 package org.example.securityhomework.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Getter
@@ -29,12 +31,3 @@ public class User {
 
     private LocalDateTime joinedDate = LocalDateTime.now();
 }
-
-// CREATE TABLE Users (
-//  id INT AUTO_INCREMENT PRIMARY KEY,
-//  name VARCHAR(100) NOT NULL,
-//  login_id VARCHAR(100) UNIQUE NOT NULL,
-//  password VARCHAR(100) NOT NULL,
-//  email VARCHAR(100) NOT NULL,
-//  joined_date DATETIME DEFAULT CURRENT_TIMESTAMP
-// );

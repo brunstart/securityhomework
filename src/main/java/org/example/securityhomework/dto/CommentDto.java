@@ -13,8 +13,7 @@ public class CommentDto {
     private Long id;
     private String content;
     private boolean del_yn;
+    private Long user_id;
+    private Long post_id;
     private LocalDateTime regdate;
-    
-    private User user;
-    private Post post;
 }

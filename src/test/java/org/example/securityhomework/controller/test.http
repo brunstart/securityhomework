@@ -1,0 +1,92 @@
+### 유저 등록
+POST /users HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "login_id": "chulsoo",
+  "password": "password123!",
+  "email": "chulsoo@example.com"
+}
+
+### 유저 삭제
+DELETE /users/4 HTTP/1.1
+Host: localhost:8080
+Authorization: Basic Y2h1bHNvbzpwYXNzd29yZDEyMyE=
+
+
+### 전체 유저 조회
+GET /users HTTP/1.1
+Host: localhost:8080
+Authorization: Basic Y2h1bHNvbzpwYXNzd29yZDEyMyE=
+Accept: application/json
+
+
+### 게시글 등록
+POST /posts HTTP/1.1
+Host: localhost:8080
+Authorization: Basic Y2h1bHNvbzpwYXNzd29yZDEyMyE=
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "title": "Spring Boot 학습 후기",
+  "content": "Spring Boot로 REST API를 개발하는 방법을 배웠습니다. 정말 유용한 프레임워크네요!"
+}
+
+### 게시글 수정
+PUT /posts/3
+Host: localhost:8080
+Content-Type: application/json
+
+{
+  "id": 3,
+  "user_id": 1,
+  "title": "Spring Boot 학습 후기 (수정)",
+  "content": "수정된 내용입니다. Spring Security도 함께 학습했어요!",
+  "postedDate": "2025-01-15T11:00:00",
+  "user": {
+    "id": 1,
+    "name": "김철수"
+  }
+}
+
+### 게시글 삭제
+DELETE /posts/5
+Host: localhost:8080
+Content-Type: application/json
+
+### 게시글 조회
+GET /posts
+Host: localhost:8080
+Content-Type: application/json
+
+### 특정 게시글 조회
+GET /posts/2
+Host: localhost:8080
+Content-Type: application/json
+
+### 댓글 등록
+POST /posts/4/comments HTTP/1.1
+Host: localhost:8080
+Authorization: Basic Y2h1bHNvbzpwYXNzd29yZDEyMyE=
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "post_id": 5,
+  "content": "정말 유익한 글이네요! 감사합니다. 3번째 게시글 내 댓글 추가"
+}
+
+### 특정 게시글의 댓글 검색
+GET /posts/4/comments HTTP/1.1
+Host: localhost:8080
+Authorization: Basic Y2h1bHNvbzpwYXNzd29yZDEyMyE=
+Accept: application/json
+
+
+### 댓글 삭제
+PUT /posts/1/comments/11
+Host: localhost:8080
+Accept: application/json
